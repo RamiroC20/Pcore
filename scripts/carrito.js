@@ -115,8 +115,12 @@ botonRealizarCompra.addEventListener("click", () => {
 
     localStorage.removeItem("carritoPcore");
     mostrarCarrito();
-    mensajeCompra.textContent = "¡Compra realizada con éxito! El carrito fue vaciado.";
+    mensajeCompra.textContent = "¡Tu compra fue realizada con éxito! El carrito fue vaciado.";
     window.dispatchEvent(new Event("carritoActualizado"));
+
+    setTimeout(() => {
+        mensajeCompra.textContent = "";
+    }, 4000);
 });
 
 mostrarCarrito();

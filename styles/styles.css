@@ -487,10 +487,21 @@ img {
 }
 
 .mensaje-compra {
-    min-height: 24px;
-    margin-bottom: 18px;
-    color: #39ff14;
+    position: fixed;
+    right: 24px;
+    bottom: 24px;
+    z-index: 1000;
+    max-width: 420px;
+    padding: 16px 20px;
+    color: #0d0d0d;
+    background-color: #39ff14;
+    border-radius: 8px;
+    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.45);
     font-weight: bold;
+}
+
+.mensaje-compra:empty {
+    display: none;
 }
 
 .carrito-vacio {
@@ -755,6 +766,14 @@ footer {
 }
 
 @media (max-width: 420px) {
+    .mensaje-compra {
+        right: 12px;
+        bottom: 12px;
+        left: 12px;
+        max-width: none;
+        text-align: center;
+    }
+
     .presentacion h1 {
         font-size: 29px;
     }
