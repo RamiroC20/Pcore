@@ -1,6 +1,8 @@
 const contenedorCarrito = document.querySelector("#contenedor-carrito");
 const totalCarrito = document.querySelector("#total-carrito");
 const botonVaciarCarrito = document.querySelector("#vaciar-carrito");
+const botonRealizarCompra = document.querySelector("#realizar-compra");
+const mensajeCompra = document.querySelector("#mensaje-compra");
 
 function formatearPrecioCarrito(precio) {
     return new Intl.NumberFormat("es-AR", {
@@ -22,6 +24,7 @@ function mostrarCarrito() {
     const carrito = obtenerCarritoGuardado();
     contenedorCarrito.innerHTML = "";
     botonVaciarCarrito.disabled = carrito.length === 0;
+    botonRealizarCompra.disabled = carrito.length === 0;
 
     if (carrito.length === 0) {
         contenedorCarrito.innerHTML = `
@@ -98,7 +101,21 @@ contenedorCarrito.addEventListener("click", (evento) => {
 
 botonVaciarCarrito.addEventListener("click", () => {
     localStorage.removeItem("carritoPcore");
+    mensajeCompra.textContent = "";
     mostrarCarrito();
+    window.dispatchEvent(new Event("carritoActualizado"));
+});
+
+botonRealizarCompra.addEventListener("click", () => {
+    const carrito = obtenerCarritoGuardado();
+
+    if (carrito.length === 0) {
+        return;
+    }
+
+    localStorage.removeItem("carritoPcore");
+    mostrarCarrito();
+    mensajeCompra.textContent = "¡Compra realizada con éxito! El carrito fue vaciado.";
     window.dispatchEvent(new Event("carritoActualizado"));
 });
 

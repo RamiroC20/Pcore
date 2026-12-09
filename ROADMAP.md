@@ -60,6 +60,7 @@ PCore es un ecommerce de componentes de computadoras. Permite iniciar sesión, r
 - Actualización automática de subtotales y total.
 - Contador de unidades del carrito visible en el navbar.
 - Botón para vaciar el carrito completo.
+- Botón para finalizar la compra, confirmar la operación y limpiar el carrito.
 - Mejora de accesibilidad mediante textos alternativos y etiquetas `aria-label`.
 - Diseño responsive para escritorio, tablet y celular, incluyendo menú móvil desplegable.
 - Publicación del proyecto mediante GitHub Pages.
@@ -101,6 +102,8 @@ Se eligió como tecnología adicional para publicar el proyecto como un sitio es
 La mejora final se concentra en la experiencia de compra. En las entregas anteriores, las cantidades solo podían elegirse antes de agregar un producto. En la versión final también pueden modificarse desde el carrito.
 
 Cada cambio actualiza inmediatamente la información de `localStorage`, el subtotal del producto, el total general y el contador del navbar. Además, el usuario puede eliminar un artículo o vaciar el carrito completo. Esto reduce pasos innecesarios y ofrece una experiencia más clara y consistente.
+
+Al finalizar, el botón **Realizar compra** informa que la operación fue exitosa, elimina los productos guardados, reinicia el total y actualiza el contador del navbar.
 
 Como mejora adicional de accesibilidad, los controles de cantidad incluyen descripciones mediante `aria-label` y las imágenes tienen textos alternativos.
 

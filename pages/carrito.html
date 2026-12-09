@@ -14,11 +14,15 @@
     <main class="pagina-carrito">
         <p class="destacado">Tu compra</p>
         <h1>Carrito de compras</h1>
+        <p class="mensaje-compra" id="mensaje-compra" role="status" aria-live="polite"></p>
 
         <section class="carrito-contenido" id="contenedor-carrito"></section>
 
         <div class="carrito-total">
-            <button class="boton-vaciar" id="vaciar-carrito" type="button">Vaciar carrito</button>
+            <div class="carrito-acciones">
+                <button class="boton-vaciar" id="vaciar-carrito" type="button">Vaciar carrito</button>
+                <button class="boton-comprar" id="realizar-compra" type="button">Realizar compra</button>
+            </div>
             <span>Total</span>
             <strong id="total-carrito">$0</strong>
         </div>
