@@ -45,7 +45,8 @@ if (headerPrincipal) {
                 <img src="${prefijo}/assets/img/logo-navbar.png" alt="Logo de PCore">
                 <span>PCORE</span>
             </a>
-            <div class="nav-links">
+            <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-links">Menú</button>
+            <div class="nav-links" id="nav-links">
                 ${enlacesNavbar}
                 <span class="contador-carrito" id="contador-carrito" aria-label="0 productos en el carrito">0</span>
                 <span class="usuario-navbar" id="usuario-navbar"></span>
@@ -61,6 +62,15 @@ if (headerPrincipal) {
     actualizarContadorCarrito();
     window.addEventListener("carritoActualizado", actualizarContadorCarrito);
     window.addEventListener("storage", actualizarContadorCarrito);
+
+    const botonMenu = document.querySelector("#menu-toggle");
+    const enlacesMenu = document.querySelector("#nav-links");
+
+    botonMenu.addEventListener("click", () => {
+        const menuAbierto = enlacesMenu.classList.toggle("activo");
+        botonMenu.setAttribute("aria-expanded", menuAbierto);
+        botonMenu.textContent = menuAbierto ? "Cerrar" : "Menú";
+    });
 
     const botonLogout = document.querySelector("#boton-logout");
 

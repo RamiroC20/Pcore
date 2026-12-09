@@ -6,6 +6,7 @@
 
 body {
     min-height: 100vh;
+    overflow-x: hidden;
     background-color: #0d0d0d;
     color: #ffffff;
     font-family: Arial, Helvetica, sans-serif;
@@ -19,6 +20,10 @@ h1, h2, h3, .marca, button, .boton {
 a {
     color: #ffffff;
     text-decoration: none;
+}
+
+img {
+    max-width: 100%;
 }
 
 .navbar {
@@ -51,6 +56,11 @@ a {
     justify-content: flex-end;
     align-items: center;
     gap: 18px;
+}
+
+.menu-toggle {
+    display: none;
+    margin-top: 0;
 }
 
 .nav-links a:hover {
@@ -542,4 +552,208 @@ footer {
     background-color: #080808;
     border-top: 1px solid #39ff14;
     text-align: center;
+}
+
+@media (max-width: 1050px) {
+    .navbar {
+        align-items: flex-start;
+    }
+
+    .nav-links {
+        gap: 12px;
+    }
+
+    .presentacion {
+        gap: 35px;
+        padding: 55px 5%;
+    }
+
+    .presentacion h1 {
+        font-size: 40px;
+    }
+
+    .categorias {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .productos {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .carrito-item {
+        grid-template-columns: 120px 1fr;
+    }
+
+    .carrito-item img {
+        width: 120px;
+    }
+
+    .boton-eliminar {
+        grid-column: 1 / -1;
+        width: 100%;
+    }
+}
+
+@media (max-width: 760px) {
+    .navbar {
+        flex-wrap: wrap;
+        align-items: center;
+        padding: 10px 5%;
+    }
+
+    .marca img {
+        width: 46px;
+        height: 46px;
+    }
+
+    .menu-toggle {
+        display: block;
+        padding: 9px 14px;
+    }
+
+    .nav-links {
+        width: 100%;
+        display: none;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        padding: 12px 0 5px;
+    }
+
+    .nav-links.activo {
+        display: flex;
+    }
+
+    .nav-links a,
+    .usuario-navbar {
+        padding: 12px;
+        border-bottom: 1px solid #252525;
+        text-align: center;
+    }
+
+    .contador-carrito {
+        align-self: center;
+        margin: 10px 0;
+    }
+
+    .boton-logout {
+        width: 100%;
+        margin-top: 8px;
+    }
+
+    .presentacion {
+        min-height: auto;
+        flex-direction: column-reverse;
+        padding: 45px 6%;
+        text-align: center;
+    }
+
+    .presentacion img {
+        width: 100%;
+        max-width: 420px;
+    }
+
+    .presentacion h1 {
+        font-size: 34px;
+    }
+
+    .presentacion-botones {
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+
+    .beneficios {
+        grid-template-columns: 1fr;
+        padding: 15px 6%;
+    }
+
+    .beneficios div {
+        border-right: none;
+        border-bottom: 1px solid #333333;
+    }
+
+    .beneficios div:last-child {
+        border-bottom: none;
+    }
+
+    .seccion-categorias,
+    .pagina-categoria,
+    .destacados-home,
+    .pagina-carrito {
+        padding: 45px 6%;
+    }
+
+    .categorias,
+    .productos {
+        grid-template-columns: 1fr;
+    }
+
+    .producto-card p {
+        min-height: auto;
+    }
+
+    .carrito-item {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    .carrito-item img {
+        width: 100%;
+        height: 180px;
+    }
+
+    .boton-eliminar {
+        grid-column: auto;
+    }
+
+    .carrito-total {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 15px;
+        text-align: center;
+    }
+
+    .boton-vaciar {
+        width: 100%;
+        margin: 0;
+    }
+
+    .pagina-formulario {
+        padding: 18px;
+    }
+
+    form {
+        padding: 25px 20px;
+    }
+}
+
+@media (max-width: 420px) {
+    .presentacion h1 {
+        font-size: 29px;
+    }
+
+    .presentacion-botones {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .presentacion-botones a {
+        width: 100%;
+        text-align: center;
+    }
+
+    .destacados-home > h2,
+    .pagina-carrito h1,
+    form h1 {
+        font-size: 27px;
+    }
+
+    .producto-imagen,
+    .carrito-item img {
+        height: 155px;
+    }
+
+    .carrito-vacio {
+        padding: 35px 18px;
+    }
 }
